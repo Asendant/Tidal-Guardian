@@ -22,8 +22,8 @@ namespace Core.Game
         /// <param name="maxSpawnPoint">The maximum spawn boundary (top-right).</param>
         /// <param name="nodeSpacing">The distance between nodes in the grid.</param>
         /// <param name="heatInfluenceRadius">The radius at which spawns affect nearby node heat.</param>
-        /// <param name="heatDecayRate">The rate at which heat decays per update (0-1).</param>
-        public SpawnHeatMap(Vector2 minSpawnPoint, Vector2 maxSpawnPoint, float nodeSpacing, float heatInfluenceRadius, float heatDecayRate = 0.1f)
+        /// <param name="heatDecayRate">The rate at which heat decays per second (heat units per second).</param>
+        public SpawnHeatMap(Vector2 minSpawnPoint, Vector2 maxSpawnPoint, float nodeSpacing, float heatInfluenceRadius, float heatDecayRate = 0.5f)
         {
             _nodeSpacing = nodeSpacing;
             _heatInfluenceRadius = heatInfluenceRadius;
@@ -197,13 +197,15 @@ namespace Core.Game
         }
 
         /// <summary>
-        /// Decays heat for all nodes in the heat map.
+        /// Decays heat for all nodes in the heat map over time.
         /// </summary>
-        public void DecayAllHeat()
+        /// <param name="deltaTime">The time elapsed since the last frame.</param>
+        public void DecayAllHeat(float deltaTime)
         {
+            float decayAmount = _heatDecayRate * deltaTime;
             foreach (SpawnNode node in _nodes)
             {
-                node.DecayHeat(_heatDecayRate);
+                node.DecayHeat(decayAmount);
             }
         }
 

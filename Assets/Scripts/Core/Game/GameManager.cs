@@ -25,7 +25,7 @@ namespace Core.Game
         [SerializeField] private Vector2 maxSpawnPoint = new Vector2(10f, 10f);
         [SerializeField] private float nodeSpacing = 2f;
         [SerializeField] private float heatInfluenceRadius = 5f;
-        [SerializeField] private float heatDecayRate = 0.1f;
+        [SerializeField] private float heatDecayRate = 0.5f;
         [SerializeField] private string enemiesParentName = "Enemies";
 
         [Header("Wave Settings")]
@@ -90,7 +90,7 @@ namespace Core.Game
             }
 
             UpdateGameLoop();
-            _spawnHeatMap?.DecayAllHeat();
+            _spawnHeatMap?.DecayAllHeat(Time.deltaTime);
         }
 
         /// <summary>
@@ -158,6 +158,12 @@ namespace Core.Game
             {
                 Debug.LogWarning($"Invalid heat influence radius ({heatInfluenceRadius}). Must be greater than 0. Using default value of 5.");
                 heatInfluenceRadius = 5f;
+            }
+
+            if (heatDecayRate <= 0f)
+            {
+                Debug.LogWarning($"Invalid heat decay rate ({heatDecayRate}). Must be greater than 0. Using default value of 0.5.");
+                heatDecayRate = 0.5f;
             }
         }
 
